@@ -132,8 +132,14 @@ internal sealed class DebugSphereRenderer
 
     ~DebugSphereRenderer()
     {
-        UnityEngine.Object.Destroy(_lineRenderer);
         UnityEngine.Object.Destroy(_positionUpdater);
+        UnityEngine.Object.Destroy(_lineRenderer);
+        UnityEngine.Object.Destroy(_gameObject);
+    }
+
+    internal void SetActive(bool active)
+    {
+        _gameObject.SetActive(active);
     }
 
     internal void SetColor(Color color)

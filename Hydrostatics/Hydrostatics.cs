@@ -26,11 +26,28 @@ internal sealed class Hydrostatics
     private readonly bool _isTableFilled;
     private readonly string _shipName;
 
-#if DEBUG && DRAW_HULL
+#if DEBUG
     private readonly DebugSphereRenderer?[,] _renderers = new DebugSphereRenderer?[
         HeightSegmentCount + 1,
         LengthSegmentCount + 1
     ];
+    private bool _lastHullRenderSetting;
+
+    internal bool SetHullRenderEnabled
+    {
+        set
+        {
+            if (_lastHullRenderSetting == value)
+            {
+                return;
+            }
+            foreach (var renderer in _renderers)
+            {
+                renderer?.SetActive(value);
+            }
+            _lastHullRenderSetting = value;
+        }
+    }
 #endif
 
     internal Hydrostatics(
@@ -201,7 +218,7 @@ internal sealed class Hydrostatics
                     var hitPoint = rigidbody.transform.InverseTransformPoint(hitInfo.point);
                     hullPoints[heightIdx, lengthIdx] = hitPoint;
                     beamWidths[lengthIdx] = Mathf.Max(beamWidths[lengthIdx], hitPoint.x);
-#if DEBUG && DRAW_HULL
+#if DEBUG
                     _renderers[heightIdx, lengthIdx] = new(rigidbody, hitPoint, radius: 0.1f);
 #endif
                 }
@@ -233,7 +250,7 @@ internal sealed class Hydrostatics
                 var asternPointHigh = hullPoints[heightIdx + 1, lengthIdx];
                 var aheadPointHigh = hullPoints[heightIdx + 1, lengthIdx + 1];
                 var halfProbeIdx = FindNearestProbe(boatProbes._forcePoints, asternPointLow) / 2;
-#if DEBUG && DRAW_HULL
+#if DEBUG
                 if (_renderers[heightIdx, lengthIdx] is not null)
                 {
                     _renderers[heightIdx, lengthIdx]!.SetColor(

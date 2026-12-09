@@ -75,6 +75,7 @@ internal sealed class ShipData(GameObject shipGameObject)
         UnstickUpdateVelocity.Update(boatProbes);
 #if DEBUG
         ColliderProbe.Probe(_rigidBody);
+        _hydrostatics?.SetHullRenderEnabled = Plugin.DrawHull!.Value;
 #endif
         if (!_valuesSet)
         {

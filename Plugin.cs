@@ -35,6 +35,7 @@ internal sealed class Plugin : BaseUnityPlugin
     internal static Dictionary<string, ShipDragPerformanceData> ShipOverrides = [];
 #if DEBUG
     internal static ConfigEntry<int>? DebugPrintPeriod;
+    internal static ConfigEntry<bool>? DrawHull;
     internal static ConfigEntry<float>? ColliderProbeZ;
     internal static ConfigEntry<float>? ColliderProbeY;
 #endif
@@ -135,12 +136,19 @@ internal sealed class Plugin : BaseUnityPlugin
             )
         );
 
+        DrawHull = Config.Bind(
+            "--------Ω Debug Ω--------",
+            nameof(DrawHull),
+            false,
+            new ConfigDescription("Whether to draw the hull colliders.")
+        );
+
         ColliderProbeY = Config.Bind(
             "--------Ω Debug Ω--------",
             nameof(ColliderProbeY),
             0f,
             new ConfigDescription(
-                "Y coordinate of collider probe",
+                "Y coordinate of collider probe.",
                 new AcceptableValueRange<float>(-20, 20)
             )
         );
@@ -150,7 +158,7 @@ internal sealed class Plugin : BaseUnityPlugin
             nameof(ColliderProbeZ),
             0f,
             new ConfigDescription(
-                "Z coordinate of collider probe",
+                "Z coordinate of collider probe.",
                 new AcceptableValueRange<float>(-20, 20)
             )
         );
