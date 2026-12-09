@@ -48,6 +48,8 @@ internal static class DefaultShipConfigurations
             "BOAT LEOPARD (207)" => new(formFactor: 0.20f, buoyancyMultiplier: 0.065f),
             "DNG Cutter" => new(formFactor: 0.23f, buoyancyMultiplier: 0.22f),
             "BOAT SANTA MARIA (222)" => new(formFactor: 0.25f, buoyancyMultiplier: 0.05f),
+            "BOAT SAN JUAN (260)" => new(formFactor: 0.20f, buoyancyMultiplier: 0.18f),
+            "BOAT SAN JUANITO (266)" => new(formFactor: 0.26f, buoyancyMultiplier: 0.5f),
             _ => new(),
         };
     }
