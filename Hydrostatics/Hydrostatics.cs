@@ -31,7 +31,7 @@ internal sealed class Hydrostatics
         HeightSegmentCount + 1,
         LengthSegmentCount + 1
     ];
-    private bool _lastHullRenderSetting;
+    private bool? _lastHullRenderSetting;
 
     internal bool SetHullRenderEnabled
     {
